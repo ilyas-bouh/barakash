@@ -1,6 +1,6 @@
 # Barakash: design
 
-How the app is built and why. Approved on 2026-12-24 with these changes: debts and subscriptions are tracked, budgets alert at 90%, assets of any kind can be added, and nothing is encrypted.
+How the app is built and why.
 
 ## 1. Stack
 
@@ -10,7 +10,7 @@ Versions are the ones Expo SDK 58 pins, checked on 2026-12-24.
 |---|---|---|
 | SDK | Expo 58, React Native 0.88.2, React 19.3, TypeScript 6.0 | Latest stable. SDK 59 is still in beta. |
 | Navigation | expo-router 58, small sheet component | No separate bottom-sheet library needed |
-| Database | expo-sqlite 58 + drizzle-orm 0.45.4 | Latest stable Drizzle. Its docs now show 1.0 RC, which I would avoid for financial data. |
+| Database | expo-sqlite 58 + drizzle-orm 0.45.4 | Latest stable Drizzle. The 1.0 release candidate is too early for financial data. |
 | UI state | zustand 5 | Holds drafts, filters and lock state only |
 | Charts | react-native-gifted-charts 1.4 on react-native-svg | victory-native 45 needs a newer Skia than SDK 58 ships |
 | Motion | reanimated 4.7 | SDK 58 version |
@@ -140,7 +140,7 @@ More       Subscriptions, repeating entries, categories, prices
 
 - **Recurring transactions** are created when the app is opened, with their correct dates. Offline apps cannot rely on running in the background.
 - **Reminders** may arrive a few minutes late. Exact alarms need a special Android permission that this app does not justify.
-- **Android cloud backup is turned off**, since you asked for all data to stay on the device. Moving to a new phone uses the app's own backup file.
+- **Android cloud backup is turned off**, so all data stays on the device. Moving to a new phone uses the app's own backup file.
 - **A forgotten PIN cannot be recovered.** The app says so when you set one.
 - **Nothing is encrypted by the app**, by choice. Backup files are readable by anyone who has them, and the backup screen says so.
 - **The fingerprint lock hides the app.** It does not protect data on a phone that someone else fully controls.
